@@ -6,307 +6,503 @@
 
 <head>
 
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>CLV STUDIO - Services SMM</title>
+<title>CLV STUDIO</title>
 
-  <style>
+<style>
 
-    * {
+*{box-sizing:border-box}
 
-      box-sizing: border-box;
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
 
-      margin: 0;
+header{text-align:center;padding:22px;border-bottom:1px solid #b99138}
 
-      padding: 0;
+.logo{font-size:28px;font-weight:bold;color:#e6bd59}
 
-    }
+header p{color:#aaa;font-size:12px}
 
-    body {
+main{max-width:850px;margin:auto;padding:20px}
 
-      background: #090909;
+h1,h2,h3{color:#e6bd59}
 
-      color: white;
+.hero{text-align:center;padding:25px 5px}
 
-      font-family: Arial, sans-serif;
+.card{background:#151515;border:1px solid #59451e;border-radius:12px;padding:18px;margin:15px 0}
 
-    }
+input,select,button,textarea{width:100%;padding:13px;margin:7px 0;border-radius:7px;font-size:15px}
 
-    header {
+input,select,textarea{background:#222;color:white;border:1px solid #555}
 
-      padding: 22px 16px;
+button{background:#d9ad4b;color:#111;border:0;font-weight:bold;cursor:pointer}
 
-      border-bottom: 1px solid #b99138;
+.secondary{background:#333;color:white}
 
-      text-align: center;
+.small{font-size:13px;color:#bbb;line-height:1.6}
 
-    }
+.hidden{display:none}
 
-    .logo {
+.order{border-bottom:1px solid #444;padding:12px 0}
 
-      color: #e6bd59;
+footer{text-align:center;color:#888;padding:25px;font-size:12px}
 
-      font-size: 27px;
-
-      font-weight: bold;
-
-    }
-
-    header p {
-
-      color: #aaa;
-
-      margin-top: 7px;
-
-      font-size: 12px;
-
-    }
-
-    main {
-
-      max-width: 850px;
-
-      margin: auto;
-
-      padding: 25px 16px;
-
-    }
-
-    .hero {
-
-      text-align: center;
-
-      padding: 35px 10px;
-
-    }
-
-    .hero h1 {
-
-      color: #e6bd59;
-
-      font-size: 30px;
-
-      margin-bottom: 14px;
-
-    }
-
-    .hero p {
-
-      color: #ccc;
-
-      line-height: 1.6;
-
-    }
-
-    .services {
-
-      display: grid;
-
-      grid-template-columns: repeat(2, 1fr);
-
-      gap: 12px;
-
-      margin-top: 25px;
-
-    }
-
-    .service {
-
-      border: 1px solid #4a3b20;
-
-      border-radius: 12px;
-
-      padding: 20px 10px;
-
-      text-align: center;
-
-      background: #141414;
-
-    }
-
-    .service span {
-
-      font-size: 28px;
-
-    }
-
-    .service h3 {
-
-      color: #e6bd59;
-
-      margin-top: 10px;
-
-    }
-
-    .service p {
-
-      color: #aaa;
-
-      font-size: 12px;
-
-      margin-top: 7px;
-
-    }
-
-    .notice {
-
-      margin-top: 25px;
-
-      padding: 18px;
-
-      border: 1px solid #b99138;
-
-      border-radius: 12px;
-
-      color: #ddd;
-
-      line-height: 1.6;
-
-      font-size: 13px;
-
-    }
-
-    footer {
-
-      text-align: center;
-
-      padding: 25px;
-
-      color: #888;
-
-      font-size: 12px;
-
-    }
-
-    @media(max-width: 380px) {
-
-      .hero h1 {
-
-        font-size: 25px;
-
-      }
-
-    }
-
-  </style>
+</style>
 
 </head>
 
 <body>
 
-  <header>
+<header>
 
-    <div class="logo">CLV STUDIO</div>
+<div class="logo">CLV STUDIO</div>
 
-    <p>VOTRE PARTENAIRE DIGITAL</p>
+<p>VOTRE PARTENAIRE DIGITAL</p>
 
-  </header>
+</header>
 
-  <main>
+<main>
 
-    <section class="hero">
+<section class="hero">
 
-      <h1>Développez votre présence digitale</h1>
+<h1>Développez votre présence digitale</h1>
 
-      <p>
+<p class="small">Vos services de croissance pour les réseaux sociaux.</p>
 
-        Découvrez nos services pour accompagner
+</section>
 
-        la croissance de vos réseaux sociaux.
+<section class="card" id="auth">
 
-      </p>
+<h2>Mon compte client</h2>
 
-    </section>
+<input id="email" type="email" placeholder="Adresse e-mail">
 
-    <section class="services">
+<input id="password" type="password" placeholder="Mot de passe">
 
-      <div class="service">
+<button id="register">Créer mon compte</button>
 
-        <span>🎵</span>
+<button id="login" class="secondary">Me connecter</button>
 
-        <h3>TikTok</h3>
+<p id="authMessage" class="small"></p>
 
-        <p>Services pour votre compte TikTok</p>
+</section>
 
-      </div>
+<section class="card hidden" id="account">
 
-      <div class="service">
+<h2>Bienvenue !</h2>
 
-        <span>📸</span>
+<p id="userEmail" class="small"></p>
 
-        <h3>Instagram</h3>
+<button id="logout" class="secondary">Me déconnecter</button>
 
-        <p>Services pour votre compte Instagram</p>
+</section>
 
-      </div>
+<section class="card hidden" id="orderSection">
 
-      <div class="service">
+<h2>Passer une commande</h2>
 
-        <span>📘</span>
+<p class="small">Choisissez votre réseau et indiquez le service souhaité.</p>
 
-        <h3>Facebook</h3>
+<select id="platform">
 
-        <p>Services pour votre page Facebook</p>
+<option value="">Choisir un réseau</option>
 
-      </div>
+<option>TikTok</option>
 
-      <div class="service">
+<option>Instagram</option>
 
-        <span>▶️</span>
+<option>Facebook</option>
 
-        <h3>YouTube</h3>
+<option>YouTube</option>
 
-        <p>Services pour votre chaîne YouTube</p>
+<option>Telegram</option>
 
-      </div>
+<option>WhatsApp</option>
 
-      <div class="service">
+<option>Twitter / X</option>
 
-        <span>✈️</span>
+<option>Autre</option>
 
-        <h3>Telegram</h3>
+</select>
 
-        <p>Services pour votre communauté</p>
+<input id="service" placeholder="Service souhaité (ex : abonnés, vues, likes)">
 
-      </div>
+<input id="quantity" type="number" min="1" placeholder="Quantité souhaitée">
 
-      <div class="service">
+<input id="link" placeholder="Lien du profil ou de la publication">
 
-        <span>💬</span>
+<textarea id="details" placeholder="Informations complémentaires (facultatif)"></textarea>
 
-        <h3>Autres réseaux</h3>
+<button id="sendOrder">Envoyer ma commande</button>
 
-        <p>Découvrez nos autres services</p>
+<p id="orderMessage" class="small"></p>
 
-      </div>
+</section>
 
-    </section>
+<section class="card hidden" id="history">
 
-    <section class="notice">
+<h2>Mes commandes</h2>
 
-      <strong>Comment ça marche ?</strong>
+<div id="myOrders" class="small">Chargement...</div>
 
-      <br><br>
+</section>
 
-      1. Choisissez votre service.<br>
+<section class="card hidden" id="admin">
 
-      2. Créez votre compte client.<br>
+<h2>Administration CLV STUDIO</h2>
 
-      3. Passez votre commande.<br>
+<p class="small">Commandes reçues. Vérifie les paiements avant de traiter les commandes.</p>
 
-      4. Effectuez le paiement et suivez votre commande.
+<div id="allOrders"></div>
 
-    </section>
+</section>
 
-  </main>
+<section class="card">
 
-  <footer>
+<h2>Modes de paiement</h2>
 
-    © 2026 CLV STUDIO — Tous droits réservés
+<p><strong>Airtel Money Gabon</strong><br>+241 762 123 97</p>
 
-  </footer>
+<p><strong>Wave Sénégal</strong><br>+221 77 776 88 10</p>
+
+<p class="small">Après avoir passé commande, effectuez le paiement et contactez CLV STUDIO pour la vérification.</p>
+
+</section>
+
+</main>
+
+<footer>© 2026 CLV STUDIO — Tous droits réservés</footer>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+
+ getAuth, createUserWithEmailAndPassword,
+
+ signInWithEmailAndPassword, signOut, onAuthStateChanged
+
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+
+ getFirestore, doc, setDoc, getDoc, addDoc,
+
+ collection, query, where, getDocs, orderBy,
+
+ updateDoc, serverTimestamp
+
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+
+ apiKey: "AIzaSyCKg5QsEYa9skbdkYy0cyqTewvrqKZI5ZE",
+
+ authDomain: "clv-studio.firebaseapp.com",
+
+ projectId: "clv-studio",
+
+ storageBucket: "clv-studio.firebasestorage.app",
+
+ messagingSenderId: "895571333126",
+
+ appId: "1:895571333126:web:1dc50c2e6ca32f76f2f387"
+
+};
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+
+let isAdmin = false;
+
+$("register").onclick = async () => {
+
+ try {
+
+  const credential = await createUserWithEmailAndPassword(
+
+   auth, $("email").value.trim(), $("password").value
+
+  );
+
+  await setDoc(doc(db,"users",credential.user.uid),{
+
+   email:credential.user.email,
+
+   createdAt:serverTimestamp()
+
+  });
+
+  $("authMessage").textContent = "Compte créé avec succès !";
+
+ } catch(e) {
+
+  $("authMessage").textContent = "Erreur : " + e.message;
+
+ }
+
+};
+
+$("login").onclick = async () => {
+
+ try {
+
+  await signInWithEmailAndPassword(
+
+   auth,$("email").value.trim(),$("password").value
+
+  );
+
+  $("authMessage").textContent = "Connexion réussie !";
+
+ } catch(e) {
+
+  $("authMessage").textContent = "Erreur : vérifie ton e-mail et ton mot de passe.";
+
+ }
+
+};
+
+$("logout").onclick = () => signOut(auth);
+
+$("sendOrder").onclick = async () => {
+
+ if(!currentUser) return;
+
+ const platform = $("platform").value;
+
+ const service = $("service").value.trim();
+
+ const quantity = Number($("quantity").value);
+
+ const link = $("link").value.trim();
+
+ if(!platform || !service || !quantity || quantity < 1 || !link){
+
+  $("orderMessage").textContent = "Remplis les champs obligatoires.";
+
+  return;
+
+ }
+
+ try {
+
+  await addDoc(collection(db,"orders"),{
+
+   userId:currentUser.uid,
+
+   email:currentUser.email,
+
+   platform,
+
+   service,
+
+   quantity,
+
+   link,
+
+   details:$("details").value.trim(),
+
+   status:"pending_payment",
+
+   createdAt:serverTimestamp()
+
+  });
+
+  $("orderMessage").textContent = "Commande enregistrée ! Paiement à vérifier.";
+
+  $("service").value="";
+
+  $("quantity").value="";
+
+  $("link").value="";
+
+  $("details").value="";
+
+  await loadMyOrders();
+
+ } catch(e) {
+
+  $("orderMessage").textContent = "Erreur : " + e.message;
+
+ }
+
+};
+
+function escapeHTML(value){
+
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+
+ }[c]));
+
+}
+
+async function loadMyOrders(){
+
+ const q=query(collection(db,"orders"),
+
+  where("userId","==",currentUser.uid));
+
+ const result=await getDocs(q);
+
+ $("myOrders").innerHTML="";
+
+ if(result.empty){
+
+  $("myOrders").textContent="Aucune commande pour le moment.";
+
+  return;
+
+ }
+
+ result.forEach(item=>{
+
+  const o=item.data();
+
+  $("myOrders").innerHTML+=`
+
+   <div class="order">
+
+   <strong>${escapeHTML(o.platform)} — ${escapeHTML(o.service)}</strong><br>
+
+   Quantité : ${escapeHTML(o.quantity)}<br>
+
+   Statut : ${escapeHTML(o.status)}
+
+   </div>`;
+
+ });
+
+}
+
+async function loadAdminOrders(){
+
+ const result=await getDocs(collection(db,"orders"));
+
+ $("allOrders").innerHTML="";
+
+ if(result.empty){
+
+  $("allOrders").textContent="Aucune commande reçue.";
+
+  return;
+
+ }
+
+ result.forEach(item=>{
+
+  const o=item.data();
+
+  const div=document.createElement("div");
+
+  div.className="order";
+
+  div.innerHTML=`
+
+   <strong>${escapeHTML(o.platform)} — ${escapeHTML(o.service)}</strong>
+
+   <p class="small">
+
+   Client : ${escapeHTML(o.email)}<br>
+
+   Quantité : ${escapeHTML(o.quantity)}<br>
+
+   Lien : ${escapeHTML(o.link)}<br>
+
+   Statut : ${escapeHTML(o.status)}
+
+   </p>
+
+   <select class="status">
+
+    <option value="pending_payment">En attente de paiement</option>
+
+    <option value="paid">Paiement vérifié</option>
+
+    <option value="processing">En traitement</option>
+
+    <option value="completed">Terminée</option>
+
+   </select>
+
+   <button class="save">Enregistrer le statut</button>`;
+
+  const select=div.querySelector(".status");
+
+  select.value=o.status;
+
+  div.querySelector(".save").onclick=async()=>{
+
+   try{
+
+    await updateDoc(doc(db,"orders",item.id),{status:select.value});
+
+    alert("Statut mis à jour !");
+
+   }catch(e){alert("Erreur : "+e.message);}
+
+  };
+
+  $("allOrders").appendChild(div);
+
+ });
+
+}
+
+onAuthStateChanged(auth,async user=>{
+
+ currentUser=user;
+
+ $("auth").classList.toggle("hidden",!!user);
+
+ $("account").classList.toggle("hidden",!user);
+
+ $("orderSection").classList.toggle("hidden",!user);
+
+ $("history").classList.toggle("hidden",!user);
+
+ $("admin").classList.add("hidden");
+
+ if(!user) return;
+
+ $("userEmail").textContent=user.email;
+
+ try{
+
+  const adminDoc=await getDoc(doc(db,"admins",user.uid));
+
+  isAdmin=adminDoc.exists();
+
+  if(isAdmin){
+
+   $("admin").classList.remove("hidden");
+
+   await loadAdminOrders();
+
+  }
+
+  await loadMyOrders();
+
+ }catch(e){
+
+  $("orderMessage").textContent="Erreur de chargement : "+e.message;
+
+ }
+
+});
+
+</script>
 
 </body>
 
