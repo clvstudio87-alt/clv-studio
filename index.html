@@ -5,232 +5,80 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CLV STUDIO</title>
 <style>
-:root{--gold:#d6ad45;--bg:#090909;--panel:#151515;--muted:#aaa}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
-header{padding:22px 16px;text-align:center;border-bottom:1px solid #3b2e12}
-h1{margin:0;color:var(--gold);letter-spacing:3px}
-header p{color:var(--muted);margin:8px 0 0}
-main{max-width:900px;margin:22px auto;padding:0 14px}
-.card{background:var(--panel);border:1px solid #302713;border-radius:14px;padding:18px;margin-bottom:16px}
-h2{color:var(--gold);font-size:19px;margin:0 0 14px}
-label{display:block;margin:12px 0 6px;color:#ddd;font-size:14px}
+:root{--gold:#d6ad45;--bg:#090909;--panel:#151515;--muted:#aaa;--green:#20c66b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 16px;text-align:center;border-bottom:1px solid #3b2e12}h1{margin:0;color:var(--gold);letter-spacing:3px}header p{color:var(--muted);margin:8px 0 0}
+main{max-width:900px;margin:22px auto;padding:0 14px}.card{background:var(--panel);border:1px solid #302713;border-radius:14px;padding:18px;margin-bottom:16px}
+h2{color:var(--gold);font-size:19px;margin:0 0 14px}label{display:block;margin:12px 0 6px;color:#ddd;font-size:14px}
 input,select,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #555;background:#090909;color:#fff;font-size:16px}
-button{background:var(--gold);border:0;border-radius:8px;padding:12px 16px;font-weight:bold;color:#111;font-size:15px;cursor:pointer;margin:8px 6px 0 0}
-button.secondary{background:#333;color:#fff;border:1px solid #666}
-button.danger{background:#6d2424;color:white}
-.small{font-size:13px;color:var(--muted);line-height:1.5}
-.hidden{display:none!important}
-.price{font-size:25px;color:var(--gold);font-weight:bold;margin:8px 0}
-.row{display:flex;gap:12px;flex-wrap:wrap}
-.row>*{flex:1;min-width:180px}
-.order{border:1px solid #444;border-radius:9px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
-.status{color:var(--gold);font-weight:bold}
-#message{padding:10px;border-radius:8px;margin:10px 0;display:none}
-footer{text-align:center;color:#777;padding:25px;font-size:12px}
-a{color:var(--gold)}
+button,.button-link{display:inline-block;background:var(--gold);border:0;border-radius:8px;padding:12px 16px;font-weight:bold;color:#111;font-size:15px;cursor:pointer;margin:8px 6px 0 0;text-decoration:none;text-align:center}
+button.secondary{background:#333;color:#fff;border:1px solid #666}.button-link.whatsapp{background:var(--green);color:#fff}
+.small{font-size:13px;color:var(--muted);line-height:1.5}.hidden{display:none!important}.price{font-size:25px;color:var(--gold);font-weight:bold;margin:8px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}.order{border:1px solid #444;border-radius:9px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+.status{color:var(--gold);font-weight:bold}#message{padding:10px;border-radius:8px;margin:10px 0;display:none}footer{text-align:center;color:#777;padding:25px;font-size:12px}
 </style>
 </head>
 <body>
 <header><h1>CLV STUDIO</h1><p>Vos services de croissance sur les rÃ©seaux sociaux</p></header>
 <main>
-<section class="card" id="authCard">
-<h2>Bienvenue</h2>
-<div class="row">
+<section class="card" id="authCard"><h2>Bienvenue</h2><div class="row">
 <div><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" placeholder="votre@email.com"></div>
-<div><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe"></div>
-</div>
+<div><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe"></div></div>
 <button id="loginBtn">Se connecter</button><button class="secondary" id="registerBtn">CrÃ©er un compte</button>
-<p class="small">CrÃ©ez un compte pour passer commande et suivre vos commandes.</p>
-</section>
-
+<p class="small">CrÃ©ez un compte pour passer commande et suivre vos commandes.</p></section>
 <div id="message" role="status"></div>
-
-<section class="card hidden" id="shopCard">
-<div class="row" style="align-items:center"><div><h2>Catalogue des services</h2><p class="small" id="welcome"></p></div><div style="text-align:right"><button class="secondary" id="logoutBtn">DÃ©connexion</button></div></div>
-<label for="platform">RÃ©seau social</label><select id="platform"></select>
-<label for="service">Service</label><select id="service"></select>
+<section class="card hidden" id="shopCard"><div class="row" style="align-items:center"><div><h2>Catalogue des services</h2><p class="small" id="welcome"></p></div><div style="text-align:right"><button class="secondary" id="logoutBtn">DÃ©connexion</button></div></div>
+<label for="platform">RÃ©seau social</label><select id="platform"></select><label for="service">Service</label><select id="service"></select>
 <label for="quantity">QuantitÃ© souhaitÃ©e</label><input id="quantity" type="number" min="1" step="1" value="500">
 <label for="profileLink">Lien du profil ou de la publication</label><input id="profileLink" type="url" placeholder="https://...">
 <label for="details">Informations complÃ©mentaires (facultatif)</label><textarea id="details" rows="2" placeholder="PrÃ©cisions utiles pour la commande"></textarea>
-<p class="small" id="rateInfo"></p>
-<div class="price" id="totalPrice">â FCFA</div>
+<p class="small" id="rateInfo">Le prix affichÃ© est le tarif CLV STUDIO.</p><div class="price" id="totalPrice">â FCFA</div>
 <p class="small">Le prix affichÃ© est le montant Ã  payer Ã  CLV STUDIO. Commande minimale : 500 FCFA.</p>
 <button id="orderBtn">Passer la commande</button>
-</section>
-
-<section class="card hidden" id="paymentCard">
-<h2>RÃ¨glement de la commande</h2>
+<div id="whatsappArea" class="hidden"><p><strong>Votre commande a Ã©tÃ© enregistrÃ©e !</strong></p>
+<a id="whatsappBtn" class="button-link whatsapp" href="#" target="_blank" rel="noopener">Contacter CLV STUDIO sur WhatsApp</a>
+<p class="small">Cliquez pour nous envoyer les dÃ©tails de votre commande et faciliter la vÃ©rification du paiement.</p></div></section>
+<section class="card hidden" id="paymentCard"><h2>RÃ¨glement de la commande</h2>
 <p>AprÃ¨s avoir passÃ© commande, effectuez le paiement du montant affichÃ© par l'un des moyens ci-dessous, puis contactez CLV STUDIO pour vÃ©rification.</p>
-<p><strong>Airtel Money Gabon :</strong> +241 762 123 97</p>
-<p><strong>Wave SÃ©nÃ©gal :</strong> +221 77 776 88 10</p>
-<p class="small">Ne transmettez jamais votre code secret ou votre mot de passe. Votre commande reste en attente jusqu'Ã  vÃ©rification manuelle du paiement.</p>
-</section>
-
+<p><strong>Airtel Money Gabon :</strong> +241 762 123 97</p><p><strong>Wave SÃ©nÃ©gal :</strong> +221 77 776 88 10</p>
+<p class="small">Ne transmettez jamais votre code secret ou votre mot de passe. Votre commande reste en attente jusqu'Ã  vÃ©rification manuelle du paiement.</p></section>
 <section class="card hidden" id="historyCard"><h2>Mes commandes</h2><div id="myOrders">Chargement...</div></section>
-<section class="card hidden" id="adminCard"><h2>Administration CLV STUDIO</h2><p class="small">VÃ©rifiez les paiements avant de traiter les commandes. Les coÃ»ts fournisseur et marges affichÃ©s sont des estimations calculÃ©es Ã  partir des tarifs saisis.</p><button id="refreshAdmin" class="secondary">Actualiser les commandes</button><div id="adminOrders"></div></section>
-</main>
-<footer>Â© CLV STUDIO â Services numÃ©riques</footer>
-
+<section class="card hidden" id="adminCard"><h2>Administration CLV STUDIO</h2><p class="small">Commandes reÃ§ues. VÃ©rifiez les paiements avant de les traiter. Les coÃ»ts fournisseur et marges affichÃ©s ici sont des estimations.</p><button id="refreshAdmin" class="secondary">Actualiser les commandes</button><div id="adminOrders"></div></section>
+</main><footer>Â© CLV STUDIO â Services numÃ©riques</footer>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import { getFirestore, collection, addDoc, query, where, getDocs, doc, getDoc, updateDoc, serverTimestamp, orderBy } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
-
-const firebaseConfig = {
- apiKey: "AIzaSyCKg5QsEYa9skbdkYy0cyqTewvrqKZI5ZE",
- authDomain: "clv-studio.firebaseapp.com",
- projectId: "clv-studio",
- storageBucket: "clv-studio.firebasestorage.app",
- messagingSenderId: "895571333126",
- appId: "1:895571333126:web:1dc50c2e6ca32f76f2f387"
-};
-const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
-const $=id=>document.getElementById(id);
+import { getFirestore, collection, addDoc, query, where, getDocs, doc, getDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyCKg5QsEYa9skbdkYy0cyqTewvrqKZI5ZE",authDomain:"clv-studio.firebaseapp.com",projectId:"clv-studio",storageBucket:"clv-studio.firebasestorage.app",messagingSenderId:"895571333126",appId:"1:895571333126:web:1dc50c2e6ca32f76f2f387"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
 let currentUser=null,isAdmin=false,lastPrice=null;
-
 const catalog={
-"TikTok":{
-"Likes":[[500,238],[1000,476],[1500,714],[2000,953],[5000,2382],[10000,4765]],
-"AbonnÃ©s":[[100,320],[250,800],[500,1600],[1000,3200],[5000,16000]],
-"Vues vidÃ©o":[[1000,42],[2000,84],[5000,210],[50000,2100],[100000,4217]],
-"Vues live":[[1000,1639]]
-},
-"Facebook":{
-"AbonnÃ©s de profil":[[1000,261],[5000,1307],[10000,2615]],
-"J'aime publication":[[500,85],[1000,170],[5000,851]],
-"Commentaires":[[20,37],[40,75]],
-"Vues publication":[[500,42],[1000,84]],
-"Membres de groupe":[[1000,291]],
-"Vues live":[[1000,1070]]
-},
-"Instagram":{
-"AbonnÃ©s":[[500,1300],[1000,2600],[5000,13400]],
-"Likes":[[1000,340],[3000,1041]],
-"Commentaires":[[10,11],[20,22]],
-"Vues":[[1000,0.98],[5000,4]]
-},
-"YouTube":{
-"Vues":[[500,619],[1000,1238]],
-"Likes":[[500,1900],[1000,3800]],
-"AbonnÃ©s":[[500,2700],[1000,5400]],
-"Commentaires personnalisÃ©s":[[30,59],[100,199]]
-},
+"TikTok":{"Likes":[[500,238],[1000,476],[1500,714],[2000,953],[5000,2382],[10000,4765]],"AbonnÃ©s":[[100,320],[250,800],[500,1600],[1000,3200],[5000,16000]],"Vues vidÃ©o":[[1000,42],[2000,84],[5000,210],[50000,2100],[100000,4217]],"Vues live":[[1000,1639]]},
+"Facebook":{"AbonnÃ©s de profil":[[1000,261],[5000,1307],[10000,2615]],"J'aime publication":[[500,85],[1000,170],[5000,851]],"Commentaires":[[20,37],[40,75]],"Vues publication":[[500,42],[1000,84]],"Membres de groupe":[[1000,291]],"Vues live":[[1000,1070]]},
+"Instagram":{"AbonnÃ©s":[[500,1300],[1000,2600],[5000,13400]],"Likes":[[1000,340],[3000,1041]],"Commentaires":[[10,11],[20,22]],"Vues":[[1000,0.98],[5000,4]]},
+"YouTube":{"Vues":[[500,619],[1000,1238]],"Likes":[[500,1900],[1000,3800]],"AbonnÃ©s":[[500,2700],[1000,5400]],"Commentaires personnalisÃ©s":[[30,59],[100,199]]},
 "Telegram":{"Membres":[[500,279],[1000,559],[5000,2795]],"Vues":[[1000,15]]},
 "Twitter/X":{"AbonnÃ©s":[[500,619],[1000,1238]],"Likes":[[500,1459],[1000,2919]]},
-"Spotify":{"AbonnÃ©s":[[500,164],[1000,328]]},
-"Twitch":{"AbonnÃ©s":[[500,912],[1000,1819]]},
-"ChaÃ®nes WhatsApp":{"AbonnÃ©s":[[500,2100],[1000,4200]]}
-};
-
+"Spotify":{"AbonnÃ©s":[[500,164],[1000,328]]},"Twitch":{"AbonnÃ©s":[[500,912],[1000,1819]]},
+"ChaÃ®nes WhatsApp":{"AbonnÃ©s":[[500,2100],[1000,4200]]}};
 function showMessage(msg,error=false){$("message").style.display="block";$("message").textContent=msg;$("message").style.border="1px solid "+(error?"#a44":"#8b7130");}
 function hideMessage(){$("message").style.display="none";}
-function supplierCost(points,qty){
- if(qty<=0)return 0;
- if(points.length===1)return points[0][1]*qty/points[0][0];
- let a=points[0],b=points[1];
- if(qty>=points[points.length-1][0]){a=points[points.length-2];b=points[points.length-1];}
- else if(qty>points[0][0]){for(let i=0;i<points.length-1;i++){if(qty>=points[i][0]&&qty<=points[i+1][0]){a=points[i];b=points[i+1];break;}}}
- return a[1]+(qty-a[0])*(b[1]-a[1])/(b[0]-a[0]);
-}
-function marginFor(cost){if(cost<500)return 700;if(cost<1000)return 1000;if(cost<1500)return 1200;if(cost<5000)return 1700;if(cost<20000)return 2200;if(cost<30000)return 2700;return 3200;}
+function supplierCost(points,qty){if(qty<=0)return 0;if(points.length===1)return points[0][1]*qty/points[0][0];let a=points[0],b=points[1];if(qty>=points.at(-1)[0]){a=points.at(-2);b=points.at(-1);}else if(qty>points[0][0]){for(let i=0;i<points.length-1;i++){if(qty>=points[i][0]&&qty<=points[i+1][0]){a=points[i];b=points[i+1];break;}}}return a[1]+(qty-a[0])*(b[1]-a[1])/(b[0]-a[0]);}
+function marginFor(c){if(c<500)return 700;if(c<1000)return 1000;if(c<1500)return 1200;if(c<5000)return 1700;if(c<20000)return 2200;if(c<30000)return 2700;return 3200;}
 function roundPrice(n){return Math.ceil(n/50)*50;}
-function calculate(){
- const platform=$("platform").value,service=$("service").value,qty=Math.floor(Number($("quantity").value));
- const points=catalog[platform]?.[service];
- if(!points||!Number.isFinite(qty)||qty<1){lastPrice=null;$("totalPrice").textContent="â FCFA";$("rateInfo").textContent="Saisissez une quantitÃ© valide.";return;}
- const cost=supplierCost(points,qty),margin=marginFor(cost),price=Math.max(500,roundPrice(cost+margin));
- lastPrice={cost,margin,price,quantity:qty,platform,service};
- $("totalPrice").textContent=price.toLocaleString("fr-FR")+" FCFA";
- $("rateInfo").textContent="CoÃ»t fournisseur estimÃ© : "+Math.round(cost).toLocaleString("fr-FR")+" FCFA. Le montant final sera confirmÃ© aprÃ¨s vÃ©rification.";
-}
-function fillPlatforms(){
- $("platform").innerHTML=Object.keys(catalog).map(x=>`<option>${x}</option>`).join("");
- fillServices();
-}
-function fillServices(){
- const p=$("platform").value;$("service").innerHTML=Object.keys(catalog[p]).map(x=>`<option>${x}</option>`).join("");calculate();
-}
-$("platform").addEventListener("change",fillServices);
-$("service").addEventListener("change",calculate);
-$("quantity").addEventListener("input",calculate);
-fillPlatforms();
-
+function calculate(){const p=$("platform").value,s=$("service").value,q=Math.floor(Number($("quantity").value)),pts=catalog[p]?.[s];if(!pts||!Number.isFinite(q)||q<1){lastPrice=null;$("totalPrice").textContent="â FCFA";$("rateInfo").textContent="Saisissez une quantitÃ© valide.";return;}const cost=supplierCost(pts,q),margin=marginFor(cost),price=Math.max(500,roundPrice(cost+margin));lastPrice={cost,margin,price,quantity:q,platform:p,service:s};$("totalPrice").textContent=price.toLocaleString("fr-FR")+" FCFA";$("rateInfo").textContent="Tarif CLV STUDIO pour la quantitÃ© sÃ©lectionnÃ©e.";}
+function fillPlatforms(){$("platform").innerHTML=Object.keys(catalog).map(x=>`<option>${x}</option>`).join("");fillServices();}
+function fillServices(){const p=$("platform").value;$("service").innerHTML=Object.keys(catalog[p]).map(x=>`<option>${x}</option>`).join("");calculate();}
+$("platform").addEventListener("change",fillServices);$("service").addEventListener("change",calculate);$("quantity").addEventListener("input",calculate);fillPlatforms();
 $("registerBtn").onclick=async()=>{hideMessage();try{await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);showMessage("Compte crÃ©Ã© avec succÃ¨s.");}catch(e){showMessage(e.message,true);}};
 $("loginBtn").onclick=async()=>{hideMessage();try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);}catch(e){showMessage(e.message,true);}};
 $("logoutBtn").onclick=()=>signOut(auth);
-onAuthStateChanged(auth,async user=>{
- currentUser=user;isAdmin=false;
- $("authCard").classList.toggle("hidden",!!user);
- ["shopCard","historyCard","paymentCard","adminCard"].forEach(id=>$(id).classList.toggle("hidden",!user));
- if(!user)return;
- try{const a=await getDoc(doc(db,"admins",user.uid));isAdmin=a.exists();}
- catch(e){showMessage("Impossible de vÃ©rifier les droits administrateur : "+e.message,true);}
- $("welcome").textContent="ConnectÃ© : "+user.email;
- $("adminCard").classList.toggle("hidden",!isAdmin);
- await loadMyOrders();
- if(isAdmin)await loadAdminOrders();
-});
-
-$("orderBtn").onclick=async()=>{
- hideMessage();calculate();
- if(!lastPrice){showMessage("Veuillez saisir une quantitÃ© valide.",true);return;}
- const link=$("profileLink").value.trim();
- if(!link){showMessage("Veuillez ajouter le lien du profil ou de la publication.",true);return;}
- if(lastPrice.price<500){showMessage("Le minimum de commande est de 500 FCFA.",true);return;}
- try{
-  await addDoc(collection(db,"orders"),{
-   userId:currentUser.uid,email:currentUser.email,platform:lastPrice.platform,service:lastPrice.service,
-   quantity:lastPrice.quantity,link,details:$("details").value.trim(),price:lastPrice.price,
-   estimatedSupplierCost:lastPrice.cost,estimatedMargin:lastPrice.margin,currency:"XAF",
-   status:"pending_payment",createdAt:serverTimestamp()
-  });
-  $("paymentCard").classList.remove("hidden");
-  showMessage("Commande enregistrÃ©e. Effectuez le paiement puis contactez CLV STUDIO.");
-  await loadMyOrders();if(isAdmin)await loadAdminOrders();
- }catch(e){showMessage("Erreur lors de l'enregistrement : "+e.message,true);}
-};
-function statusLabel(s){return ({pending_payment:"En attente de paiement",paid:"Paiement vÃ©rifiÃ©",processing:"En traitement",completed:"TerminÃ©e"})[s]||s||"â";}
-async function loadMyOrders(){
- $("myOrders").textContent="Chargement...";
- try{
-  const q=query(collection(db,"orders"),where("userId","==",currentUser.uid));
-  const snap=await getDocs(q);
-  if(snap.empty){$("myOrders").textContent="Aucune commande pour le moment.";return;}
-  const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-  $("myOrders").innerHTML=items.map(o=>`<div class="order"><strong>${safe(o.platform)} â ${safe(o.service)}</strong><br>QuantitÃ© : ${o.quantity||"â"}<br>Montant : ${Number(o.price||0).toLocaleString("fr-FR")} FCFA<br>Statut : <span class="status">${statusLabel(o.status)}</span></div>`).join("");
- }catch(e){$("myOrders").textContent="Erreur : "+e.message;}
-}
-async function loadAdminOrders(){
- $("adminOrders").textContent="Chargement...";
- try{
-  const snap=await getDocs(collection(db,"orders"));
-  if(snap.empty){$("adminOrders").textContent="Aucune commande reÃ§ue.";return;}
-  const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-  $("adminOrders").innerHTML=items.map(o=>`<div class="order">
-   <strong>${safe(o.email)} â ${safe(o.platform)} / ${safe(o.service)}</strong><br>
-   QuantitÃ© : ${o.quantity||"â"}<br>Lien : ${safe(o.link||"â")}<br>
-   CoÃ»t fournisseur estimÃ© : ${Math.round(Number(o.estimatedSupplierCost||0)).toLocaleString("fr-FR")} FCFA<br>
-   Prix client : ${Number(o.price||0).toLocaleString("fr-FR")} FCFA<br>
-   Marge estimÃ©e : ${Math.round(Number(o.estimatedMargin||0)).toLocaleString("fr-FR")} FCFA<br>
-   Statut actuel : <span class="status">${statusLabel(o.status)}</span><br>
-   <label>Modifier le statut</label><select id="status-${o.id}">
-    <option value="pending_payment" ${o.status==="pending_payment"?"selected":""}>En attente de paiement</option>
-    <option value="paid" ${o.status==="paid"?"selected":""}>Paiement vÃ©rifiÃ©</option>
-    <option value="processing" ${o.status==="processing"?"selected":""}>En traitement</option>
-    <option value="completed" ${o.status==="completed"?"selected":""}>TerminÃ©e</option>
-   </select><button data-save="${o.id}">Enregistrer le statut</button>
-  </div>`).join("");
-  $("adminOrders").querySelectorAll("[data-save]").forEach(btn=>btn.onclick=async()=>{
-   try{const id=btn.dataset.save;await updateDoc(doc(db,"orders",id),{status:$("status-"+id).value});showMessage("Statut mis Ã  jour.");await loadAdminOrders();await loadMyOrders();}
-   catch(e){showMessage("Mise Ã  jour impossible : "+e.message,true);}
-  });
- }catch(e){$("adminOrders").textContent="Erreur : "+e.message;}
-}
+onAuthStateChanged(auth,async user=>{currentUser=user;isAdmin=false;$("authCard").classList.toggle("hidden",!!user);["shopCard","historyCard","paymentCard"].forEach(id=>$(id).classList.toggle("hidden",!user));if(!user){$("adminCard").classList.add("hidden");return;}try{const a=await getDoc(doc(db,"admins",user.uid));isAdmin=a.exists();}catch(e){showMessage("Impossible de vÃ©rifier les droits administrateur : "+e.message,true);}$("welcome").textContent="ConnectÃ© : "+user.email;$("adminCard").classList.toggle("hidden",!isAdmin);await loadMyOrders();if(isAdmin)await loadAdminOrders();});
+$("orderBtn").onclick=async()=>{hideMessage();calculate();if(!lastPrice){showMessage("Veuillez saisir une quantitÃ© valide.",true);return;}const link=$("profileLink").value.trim();if(!link){showMessage("Veuillez ajouter le lien du profil ou de la publication.",true);return;}if(!/^https?:\/\//i.test(link)){showMessage("Veuillez saisir un lien valide commenÃ§ant par https:// ou http://.",true);return;}const btn=$("orderBtn");btn.disabled=true;btn.textContent="Enregistrement...";try{const orderData={userId:currentUser.uid,email:currentUser.email,platform:lastPrice.platform,service:lastPrice.service,quantity:lastPrice.quantity,link,details:$("details").value.trim(),price:lastPrice.price,currency:"XAF",status:"pending_payment",createdAt:serverTimestamp()};const orderRef=await addDoc(collection(db,"orders"),orderData);const msg=["Bonjour CLV STUDIO, je viens de passer une commande sur votre site.","RÃ©fÃ©rence : "+orderRef.id,"Service : "+lastPrice.platform+" â "+lastPrice.service,"QuantitÃ© : "+lastPrice.quantity,"Montant Ã  payer : "+lastPrice.price.toLocaleString("fr-FR")+" FCFA","Lien : "+link,"Client : "+(currentUser.email||"")].join("\n");$("whatsappBtn").href="https://wa.me/24176212397?text="+encodeURIComponent(msg);$("whatsappArea").classList.remove("hidden");$("paymentCard").classList.remove("hidden");showMessage("Commande enregistrÃ©e. Vous pouvez maintenant nous contacter sur WhatsApp.");await loadMyOrders();if(isAdmin)await loadAdminOrders();}catch(e){showMessage("Erreur lors de l'enregistrement : "+e.message,true);}finally{btn.disabled=false;btn.textContent="Passer la commande";}};
+function statusLabel(s){return({pending_payment:"En attente de paiement",paid:"Paiement vÃ©rifiÃ©",processing:"En traitement",completed:"TerminÃ©e"})[s]||s||"â";}
+async function loadMyOrders(){$("myOrders").textContent="Chargement...";try{const snap=await getDocs(query(collection(db,"orders"),where("userId","==",currentUser.uid)));if(snap.empty){$("myOrders").textContent="Aucune commande pour le moment.";return;}const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));$("myOrders").innerHTML=items.map(o=>`<div class="order"><strong>${safe(o.platform)} â ${safe(o.service)}</strong><br>QuantitÃ© : ${o.quantity||"â"}<br>Montant : ${Number(o.price||0).toLocaleString("fr-FR")} FCFA<br>Statut : <span class="status">${statusLabel(o.status)}</span></div>`).join("");}catch(e){$("myOrders").textContent="Erreur : "+e.message;}}
+async function loadAdminOrders(){$("adminOrders").textContent="Chargement...";try{const snap=await getDocs(collection(db,"orders"));if(snap.empty){$("adminOrders").textContent="Aucune commande reÃ§ue.";return;}const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));$("adminOrders").innerHTML=items.map(o=>{const pts=catalog[o.platform]?.[o.service],cost=pts?supplierCost(pts,Number(o.quantity||0)):0,margin=Math.max(0,Number(o.price||0)-cost);return `<div class="order"><strong>${safe(o.email)} â ${safe(o.platform)} / ${safe(o.service)}</strong><br>QuantitÃ© : ${o.quantity||"â"}<br>Lien : ${safe(o.link||"â")}<br>CoÃ»t fournisseur estimÃ© : ${Math.round(cost).toLocaleString("fr-FR")} FCFA<br>Prix client : ${Number(o.price||0).toLocaleString("fr-FR")} FCFA<br>Marge estimÃ©e : ${Math.round(margin).toLocaleString("fr-FR")} FCFA<br>Statut actuel : <span class="status">${statusLabel(o.status)}</span><br><label>Modifier le statut</label><select id="status-${o.id}"><option value="pending_payment" ${o.status==="pending_payment"?"selected":""}>En attente de paiement</option><option value="paid" ${o.status==="paid"?"selected":""}>Paiement vÃ©rifiÃ©</option><option value="processing" ${o.status==="processing"?"selected":""}>En traitement</option><option value="completed" ${o.status==="completed"?"selected":""}>TerminÃ©e</option></select><button data-save="${o.id}">Enregistrer le statut</button></div>`;}).join("");$("adminOrders").querySelectorAll("[data-save]").forEach(b=>b.onclick=async()=>{try{const id=b.dataset.save;await updateDoc(doc(db,"orders",id),{status:$("status-"+id).value});showMessage("Statut mis Ã  jour.");await loadAdminOrders();await loadMyOrders();}catch(e){showMessage("Mise Ã  jour impossible : "+e.message,true);}});}catch(e){$("adminOrders").textContent="Erreur : "+e.message;}}
 function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 $("refreshAdmin").onclick=loadAdminOrders;
 </script>
-</body>
-</html>
-
-
+</body></html>
