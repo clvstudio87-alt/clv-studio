@@ -119,7 +119,7 @@ async function getGoogleAccessToken(env) {
     exp: now + 3600
   });
   const key = await crypto.subtle.importKey(
-    "pkcs8", pemToBytes(env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, "\n")),
+    "pkcs8", pemToBytes(env.FIREBASE_PRIVATE_KEY.trim().replace(/^["']|["']$/g, "").replace(/\\+n/g, "\n")),
     { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]
   );
   const signature = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(unsigned));
