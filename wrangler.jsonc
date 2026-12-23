@@ -1,0 +1,9 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "clv-studio-api",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-12-17",
+  "vars": {
+    "FIREBASE_SERVICE_ACCOUNT_EMAIL": "clv-studio-worker@clv-studio.iam.gserviceaccount.com"
+  }
+}
