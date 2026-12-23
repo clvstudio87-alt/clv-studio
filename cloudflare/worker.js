@@ -243,7 +243,12 @@ export default {
       );
       const firestoreData = await firestoreResponse.json();
       if (!firestoreResponse.ok) {
-        return json({ error: "Firestore n'a pas pu enregistrer la commande. Vérifiez les autorisations du compte de service." }, 500, origin);
+        const googleMessage = firestoreData?.error?.message || "Aucun détail fourni par Google.";
+        return json({
+          error: "Firestore a refusé l'enregistrement.",
+          googleStatus: firestoreResponse.status,
+          googleMessage
+        }, 500, origin);
       }
       const id = firestoreData.name.split("/").pop();
       return json({ ok: true, orderId: id, price, currency: "XAF" }, 200, origin);
